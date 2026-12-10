@@ -1,0 +1,9 @@
+{
+  "non-root-user": {
+    "image": "mcr.microsoft.com/devcontainers/base:debian",
+    "remoteUser": "vscode",
+    "features": {
+      "host-ssh-agent": {}
+    }
+  }
+}

@@ -11,4 +11,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm install -g @devcontainers/cli
-      - run: devcontainer features test --project-folder .
+      # host-ssh-agent needs Docker Desktop's /run/host-services socket: local only
+      - run: devcontainer features test -f personal-state --project-folder .

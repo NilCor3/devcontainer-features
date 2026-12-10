@@ -24,10 +24,21 @@ The volume is keyed on the container's identity (the folder and config file), so
 }
 ```
 
+## host-ssh-agent
+
+`ghcr.io/nilcor3/devcontainer-features/host-ssh-agent:1`
+
+Docker Desktop and OrbStack forward the Mac's SSH agent at `/run/host-services/ssh-auth.sock`, but only root can use it. This Feature mounts it, sets `SSH_AUTH_SOCK`, and opens the socket to the container user at start (an `entrypoint` running as the container's start user, normally root). It also trusts GitHub's published host keys in `/etc/ssh/ssh_known_hosts`. Signing and pushing then work in any shell in the container, with no VS Code window attached.
+
+- **Docker Desktop and OrbStack only.** Elsewhere the mount source is missing and the container won't start.
+- Docker Desktop forwards the agent in *its own* launchd environment. To use a non-default agent (Bitwarden, 1Password), set it before Docker Desktop starts: `launchctl setenv SSH_AUTH_SOCK <socket>` (a LaunchAgent at login), then restart Docker Desktop.
+- Anything in the container can ask the agent to sign or authenticate; the agent's own approval prompt is the gate.
+
 ## Development
 
 ```sh
 devcontainer features test -f personal-state   # needs Docker
+devcontainer features test -f host-ssh-agent   # needs Docker Desktop/OrbStack with an agent; not in CI
 ```
 
 Releases: bump `version` in `src/<id>/devcontainer-feature.json` and push to `main`; the Release workflow publishes to ghcr.io.

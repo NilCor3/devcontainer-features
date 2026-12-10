@@ -1,0 +1,19 @@
+{
+  "id": "host-ssh-agent",
+  "version": "1.0.0",
+  "name": "Host SSH agent",
+  "description": "Makes the SSH agent that Docker Desktop (or OrbStack) forwards at /run/host-services/ssh-auth.sock usable by the container user, and trusts GitHub's host keys. Works without an attached VS Code window. Docker Desktop/OrbStack only: elsewhere the mount source doesn't exist and the container won't start.",
+  "documentationURL": "https://github.com/NilCor3/devcontainer-features/tree/main/src/host-ssh-agent",
+  "options": {},
+  "mounts": [
+    {
+      "source": "/run/host-services/ssh-auth.sock",
+      "target": "/run/host-services/ssh-auth.sock",
+      "type": "bind"
+    }
+  ],
+  "containerEnv": {
+    "SSH_AUTH_SOCK": "/run/host-services/ssh-auth.sock"
+  },
+  "entrypoint": "/usr/local/share/host-ssh-agent/entrypoint.sh"
+}
