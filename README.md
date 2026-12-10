@@ -34,10 +34,20 @@ Docker Desktop and OrbStack forward the Mac's SSH agent at `/run/host-services/s
 - Docker Desktop forwards the agent in *its own* launchd environment. To use a non-default agent (Bitwarden, 1Password), set it before Docker Desktop starts: `launchctl setenv SSH_AUTH_SOCK <socket>` (a LaunchAgent at login), then restart Docker Desktop.
 - Anything in the container can ask the agent to sign or authenticate; the agent's own approval prompt is the gate.
 
+## host-path
+
+`ghcr.io/nilcor3/devcontainer-features/host-path:1`
+
+Mounts the workspace folder a second time, at its host path (`/Users/me/dev/repo` as well as `/workspaces/repo`). A git worktree's `.git` file holds the absolute host path of the repo's `.git` folder, so git in a worktree inside the workspace (`repo/.worktrees/<branch>`) only works in the container when that path exists there.
+
+- A project whose own `workspaceMount` already mounts the repo, or its parent, at the host path gets the same folder twice; both are the same files.
+- Unlike `containerEnv`, which is fixed when the image is built, a Feature's `mounts` are resolved per container, so `${localWorkspaceFolder}` works there.
+
 ## Development
 
 ```sh
 devcontainer features test -f personal-state   # needs Docker
+devcontainer features test -f host-path        # needs Docker
 devcontainer features test -f host-ssh-agent   # needs Docker Desktop/OrbStack with an agent; not in CI
 ```
 

@@ -1,0 +1,15 @@
+{
+  "id": "host-path",
+  "version": "1.0.0",
+  "name": "Workspace at its host path",
+  "description": "Also mounts the workspace folder at its host path (e.g. /Users/me/dev/repo), so git worktrees inside it work in the container: their .git files hold absolute host paths. Meant for dev.containers.defaultFeatures, so project repos stay untouched.",
+  "documentationURL": "https://github.com/NilCor3/devcontainer-features/tree/main/src/host-path",
+  "options": {},
+  "mounts": [
+    {
+      "source": "${localWorkspaceFolder}",
+      "target": "${localWorkspaceFolder}",
+      "type": "bind"
+    }
+  ]
+}
