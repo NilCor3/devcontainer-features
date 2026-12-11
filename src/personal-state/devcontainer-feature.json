@@ -1,16 +1,12 @@
 {
   "id": "personal-state",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Personal shell state",
   "description": "Keeps shell state (zsh history, zoxide) across rebuilds in a volume per dev container. Meant for dev.containers.defaultFeatures, so project repos stay untouched.",
   "documentationURL": "https://github.com/NilCor3/devcontainer-features/tree/main/src/personal-state",
   "options": {},
   "mounts": [
-    {
-      "source": "personal-state-${devcontainerId}",
-      "target": "/var/lib/personal-state",
-      "type": "volume"
-    }
+    "type=volume,source=personal-state-${devcontainerId},target=/var/lib/personal-state,volume-label=devcontainer.local_folder=${localWorkspaceFolder}"
   ],
   "containerEnv": {
     "PERSONAL_STATE_DIR": "/var/lib/personal-state",

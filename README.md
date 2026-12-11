@@ -17,6 +17,8 @@ The Feature doesn't set `HISTFILE` itself: bash and zsh share that name but not 
 
 The volume is keyed on the container's identity (the folder and config file), so it survives rebuilds, and each project gets its own. Remove one with `docker volume rm personal-state-<id>`.
 
+Since 1.1 the volume is created with the label `devcontainer.local_folder=<project folder>`, so `docker volume ls --filter label=devcontainer.local_folder` shows whose it is and when the folder is gone it's an orphan. The mount is written as a string for that: the Dev Containers CLI turns a mount *object* into `type,src,dst` and drops any other key, but passes a string to Docker as is (checked in CLI 0.92 and VS Code Dev Containers 0.486). Labels are only set when a volume is created; volumes from 1.0 keep their name and data, without the label. A project folder containing a comma would break the mount string.
+
 ```jsonc
 // VS Code user settings.json
 "dev.containers.defaultFeatures": {
