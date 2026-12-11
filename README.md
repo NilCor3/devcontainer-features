@@ -17,6 +17,8 @@ The Feature doesn't set `HISTFILE` itself: bash and zsh share that name but not 
 
 The volume is keyed on the container's identity (the folder and config file), so it survives rebuilds, and each project gets its own. Remove one with `docker volume rm personal-state-<id>`.
 
+On a Linux host the Dev Containers CLI changes the container user's uid to the host user's after the Features are built (`updateRemoteUserUID`), which would leave the state folder owned by the old uid and unwritable. A start-up hook (`entrypoint`, running as the container's start user) gives it back to the user by name when its owner is off. Docker Desktop on macOS doesn't change the uid.
+
 ```jsonc
 // VS Code user settings.json
 "dev.containers.defaultFeatures": {
