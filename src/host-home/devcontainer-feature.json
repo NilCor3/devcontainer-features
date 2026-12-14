@@ -1,0 +1,15 @@
+{
+  "id": "host-home",
+  "version": "1.0.0",
+  "name": "Home at its host path",
+  "description": "Moves the container user's home to the host's home path (e.g. /Users/me), so ~ means the same path in the container as on the host and folders mounted at their host paths (host-path) sit inside ~. The old home stays as a link. Meant for dev.containers.defaultFeatures, so project repos stay untouched.",
+  "documentationURL": "https://github.com/NilCor3/devcontainer-features/tree/main/src/host-home",
+  "options": {
+    "hostHome": {
+      "type": "string",
+      "default": "",
+      "description": "The host's home path, e.g. ${localEnv:HOME}. Empty: the Feature does nothing."
+    }
+  },
+  "installsAfter": ["ghcr.io/devcontainers/features/common-utils"]
+}

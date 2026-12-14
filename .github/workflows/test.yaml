@@ -14,3 +14,4 @@ jobs:
       # host-ssh-agent needs Docker Desktop's /run/host-services socket: local only
       - run: devcontainer features test -f personal-state --project-folder .
       - run: devcontainer features test -f host-path --project-folder .
+      - run: devcontainer features test -f host-home --project-folder .

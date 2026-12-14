@@ -1,6 +1,6 @@
 # devcontainer-features
 
-Personal [Dev Container Features](https://containers.dev/implementors/features/), added to every dev container through VS Code's `dev.containers.defaultFeatures` (or the CLI's `--additional-features`), so project repos stay free of personal setup.
+Personal [Dev Container Features](https://containers.dev/implementors/features/), added to every dev container through VS Code's `dev.containers.defaultFeatures` (or the CLI's `--additional-features`), or through a personal overlay (host-home, which needs `${localEnv:HOME}` expanded), so project repos stay free of personal setup.
 
 ## personal-state
 
@@ -45,11 +45,32 @@ Mounts the workspace folder a second time, at its host path (`/Users/me/dev/repo
 - A project whose own `workspaceMount` already mounts the repo, or its parent, at the host path gets the same folder twice; both are the same files.
 - Unlike `containerEnv`, which is fixed when the image is built, a Feature's `mounts` are resolved per container, so `${localWorkspaceFolder}` works there.
 
+## host-home
+
+`ghcr.io/nilcor3/devcontainer-features/host-home:1`
+
+Moves the container user's home to the host's home path, so `~` is `/Users/me` in the container too, and folders mounted at their host paths (host-path, `/Users/me/dev/repo`) sit inside `~`. `cd ~/dev/repo`, `pwd` and paths in tools' output read the same on both sides. Only the path is shared: the home is still the container's own folder, and nothing else of the host home is mounted.
+
+- Runs at image build, as root: `usermod -m -d <hostHome>` moves what the image put in the old home and updates `/etc/passwd`. It can't happen later: `usermod` refuses once the user runs processes.
+- The old home (`/home/vscode`) stays as a link to the new one, for project configs, scripts and later Features that hardcode it.
+- Skipped when `hostHome` is empty or relative, or the user is root. Needs `usermod` (on Alpine: the `shadow` package).
+- **List it in a devcontainer.json, not in `dev.containers.defaultFeatures`.** Only a devcontainer.json expands `${localEnv:HOME}`; `--additional-features` (which defaultFeatures become) passes it as written, and the build then fails with `Bad substitution`.
+
+```jsonc
+// devcontainer.json (or a personal overlay merged onto it)
+"features": {
+  "ghcr.io/nilcor3/devcontainer-features/host-home:1": { "hostHome": "${localEnv:HOME}" }
+},
+// Paths into the home follow it
+"mounts": ["source=claude-code-config,target=${localEnv:HOME}/.claude,type=volume"]
+```
+
 ## Development
 
 ```sh
 devcontainer features test -f personal-state   # needs Docker
 devcontainer features test -f host-path        # needs Docker
+devcontainer features test -f host-home        # needs Docker
 devcontainer features test -f host-ssh-agent   # needs Docker Desktop/OrbStack with an agent; not in CI
 ```
 

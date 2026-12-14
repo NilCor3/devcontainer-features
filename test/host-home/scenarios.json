@@ -1,0 +1,16 @@
+{
+  "non-root-user": {
+    "image": "mcr.microsoft.com/devcontainers/base:debian",
+    "remoteUser": "vscode",
+    "features": {
+      "host-home": { "hostHome": "/Users/tester" }
+    }
+  },
+  "relative-path": {
+    "image": "mcr.microsoft.com/devcontainers/base:debian",
+    "remoteUser": "vscode",
+    "features": {
+      "host-home": { "hostHome": "Users/tester" }
+    }
+  }
+}
